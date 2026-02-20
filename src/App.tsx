@@ -1,14 +1,9 @@
-import { ModeToggle } from './ModeToggle'
+import MainLayout from './Layout/MainLayout'
 
-function App() {
+export default function App() {
   return (
-    <div className="flex h-screen">
-      <div className="w-64">SideBar</div>
-      <div className="flex-1">
-        <ModeToggle />
-      </div>
+    <div>
+      <MainLayout />
     </div>
   )
 }
-
-export default App
