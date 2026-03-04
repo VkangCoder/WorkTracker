@@ -1,29 +1,29 @@
 export const lightGray = {
-  0: '#FFFFFF',
-  50: '#FAFAFA',
-  100: '#F5F5F5',
-  200: '#E5E5E5',
-  300: '#D4D4D4',
-  400: '#A3A3A3',
-  500: '#737373',
-  600: '#525252',
-  700: '#404040',
-  800: '#262626',
-  900: '#171717',
-  950: '#0A0A0A',
+  0: '#FAF8F4', // paper base
+  50: '#F3F1EC', // layout background
+  100: '#EAE7E1', // container subtle
+  200: '#D8D4CD', // main border
+  300: '#C4BFB6', // border input
+  400: '#9F988C', // placeholder
+  500: '#6F6A60', // secondary text
+  600: '#4F4A42', // secondary text
+  700: '#2F2B25', // main text
+  800: '#1F1C18',
+  900: '#141210',
+  950: '#0C0B09',
 }
 
 export const darkGray = {
-  0: '#000000',
-  50: '#0A0A0A',
-  100: '#171717',
-  200: '#262626',
-  300: '#373737',
-  400: '#525252',
-  500: '#8A8A8A',
-  600: '#A3A3A3',
-  700: '#D4D4D4',
-  800: '#E5E5E5',
-  900: '#F5F5F5',
-  950: '#FAFAFA',
+  0: '#141311', // layout  (charcoal paper)
+  50: '#1B1917', // body
+  100: '#23211E', // container
+  200: '#2F2C27', // border chính
+  300: '#3D3933', // bold border
+  400: '#5A554C', // muted text
+  500: '#7A7368', // secondary
+  600: '#A69E91', // medium light text
+  700: '#C9C1B4', // heading
+  800: '#E3DACB', // medium highlight
+  900: '#F2E9D8', // main light text
+  950: '#FBF6EC', // brightest (not white)
 }

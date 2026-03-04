@@ -4,88 +4,85 @@ import { darkGray, lightGray } from '@/theme/token/theme.tokens'
 
 export type AppTheme = 'light' | 'dark'
 
-/* ================= LIGHT ================= */
+const PRIMARY_COLOR = '#2F2B25'
+const PRIMARY_COLOR_DARK = '#C9C1B4'
 
 const lightTheme: ThemeConfig = {
   algorithm: theme.defaultAlgorithm,
-
   token: {
-    colorPrimary: '#1677ff',
+    colorPrimary: PRIMARY_COLOR,
+    colorInfo: PRIMARY_COLOR,
 
-    /* Background */
     colorBgBase: lightGray[0],
     colorBgLayout: lightGray[50],
-    colorBgContainer: lightGray[100],
-    colorBgElevated: lightGray[100],
-    colorBgSpotlight: lightGray[200],
+    colorBgContainer: lightGray[0],
+    colorBgElevated: lightGray[0],
 
-    /* Border */
     colorBorder: lightGray[200],
-    colorBorderSecondary: lightGray[300],
+    colorBorderSecondary: lightGray[100],
 
-    /* Text */
-    colorText: lightGray[900],
-    colorTextSecondary: lightGray[600],
-    colorTextTertiary: lightGray[500],
+    colorText: lightGray[700],
+    colorTextSecondary: lightGray[500],
+    colorTextTertiary: lightGray[400],
 
-    borderRadius: 6,
+    borderRadius: 4,
     fontSize: 14,
+    fontFamily: `"Inter", sans-serif`,
   },
 
   components: {
     Layout: {
-      headerBg: lightGray[100],
+      headerBg: lightGray[0],
       bodyBg: lightGray[50],
-      siderBg: lightGray[100],
+      siderBg: lightGray[0],
     },
 
     Menu: {
-      itemBg: '',
-      itemColor: lightGray[800],
-      itemHoverBg: lightGray[200],
-      itemSelectedBg: lightGray[300],
+      itemBg: 'transparent',
+      itemColor: lightGray[600],
+      itemSelectedBg: lightGray[100],
       itemSelectedColor: lightGray[900],
-    },
-
-    Table: {
-      headerBg: lightGray[200],
-      headerColor: lightGray[900],
-      rowHoverBg: lightGray[100],
-      borderColor: lightGray[200],
+      activeBarBorderWidth: 0,
     },
 
     Card: {
-      colorBgContainer: lightGray[100],
-      headerBg: lightGray[200],
+      colorBgContainer: lightGray[0],
+      boxShadowTertiary: '0 2px 8px rgba(0,0,0,0.03)',
+    },
+
+    Table: {
+      headerBg: lightGray[50],
+      headerColor: lightGray[700],
+      rowHoverBg: lightGray[100],
+    },
+
+    Button: {
+      controlHeight: 34,
+      borderRadius: 4,
     },
   },
 }
-
-/* ================= DARK ================= */
 
 const darkTheme: ThemeConfig = {
   algorithm: theme.darkAlgorithm,
 
   token: {
-    colorPrimary: '#1677ff',
+    colorPrimary: PRIMARY_COLOR_DARK,
+    colorInfo: PRIMARY_COLOR_DARK,
 
-    /* Background */
-    colorBgBase: darkGray[0],
-    colorBgLayout: darkGray[50],
+    colorBgBase: darkGray[50],
+    colorBgLayout: darkGray[0],
     colorBgContainer: darkGray[100],
     colorBgElevated: darkGray[100],
-    colorBgSpotlight: darkGray[200],
 
-    /* Border */
     colorBorder: darkGray[200],
     colorBorderSecondary: darkGray[300],
 
-    /* Text */
-    colorText: lightGray[0],
-    colorTextSecondary: lightGray[0],
-    colorTextTertiary: lightGray[0],
+    colorText: darkGray[900],
+    colorTextSecondary: darkGray[600],
+    colorTextTertiary: darkGray[500],
 
-    borderRadius: 6,
+    borderRadius: 4,
     fontSize: 14,
   },
 
@@ -98,27 +95,30 @@ const darkTheme: ThemeConfig = {
 
     Menu: {
       itemBg: 'transparent',
-      itemColor: darkGray[800],
-      itemHoverBg: darkGray[200],
-      itemSelectedBg: darkGray[300],
+      itemColor: darkGray[600],
+      itemSelectedBg: darkGray[200],
       itemSelectedColor: darkGray[900],
+      activeBarBorderWidth: 0,
+    },
+
+    Card: {
+      colorBgContainer: darkGray[100],
+      boxShadowTertiary: '0 2px 10px rgba(0,0,0,0.25)',
     },
 
     Table: {
       headerBg: darkGray[200],
       headerColor: darkGray[900],
-      rowHoverBg: darkGray[100],
-      borderColor: darkGray[200],
+      rowHoverBg: darkGray[200],
+      borderColor: darkGray[300],
     },
 
-    Card: {
-      colorBgContainer: darkGray[100],
-      headerBg: darkGray[200],
+    Button: {
+      controlHeight: 34,
+      borderRadius: 4,
     },
   },
 }
-
-/* ================= EXPORT ================= */
 
 export const getAntdTheme = (mode: AppTheme): ThemeConfig =>
   mode === 'dark' ? darkTheme : lightTheme

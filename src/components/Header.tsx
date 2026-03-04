@@ -1,23 +1,23 @@
+import { useTheme } from '@/theme/useTheme'
 import {
-  Button,
+  LogoutOutlined,
+  MenuOutlined,
+  MoonOutlined,
+  ProfileOutlined,
+  SettingOutlined,
+  SunOutlined,
+} from '@ant-design/icons'
+import {
   Avatar,
+  Button,
   Dropdown,
-  Typography,
-  Space,
   Grid,
+  Space,
   theme,
+  Typography,
   type MenuProps,
 } from 'antd'
-import {
-  MenuOutlined,
-  SettingOutlined,
-  LogoutOutlined,
-  ProfileOutlined,
-  SunOutlined,
-  MoonOutlined,
-} from '@ant-design/icons'
 import { Header as HeaderAntd } from 'antd/es/layout/layout'
-import { useTheme } from '@/theme/useTheme'
 
 const { Title, Text } = Typography
 const { useBreakpoint } = Grid
@@ -61,7 +61,7 @@ export default function Header() {
       style={{
         height: 64,
         background: token.colorBgContainer,
-        borderBottom: `1px solid `,
+        borderBottom: `1px solid  ${token.colorBorder}`,
         padding: '0 24px',
         position: 'sticky',
         top: 0,
@@ -86,12 +86,13 @@ export default function Header() {
             gap: 12,
             cursor: 'pointer',
             padding: '4px 8px',
-            borderRadius: 8,
+            borderRadius: 4,
           }}>
           <Avatar
             style={{
-              backgroundColor: token.colorPrimaryBg,
-              color: token.colorPrimary,
+              backgroundColor: 'transparent',
+              border: `1px solid ${token.colorBorder}`,
+              color: token.colorText,
             }}>
             U
           </Avatar>
