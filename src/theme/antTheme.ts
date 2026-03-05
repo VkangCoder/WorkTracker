@@ -1,11 +1,11 @@
-import type { ThemeConfig } from 'antd'
-import { theme } from 'antd'
-import { darkGray, lightGray } from '@/theme/token/theme.tokens'
+import type { ThemeConfig } from "antd";
+import { theme } from "antd";
+import { darkGray, lightGray } from "@/theme/token/theme.tokens";
 
-export type AppTheme = 'light' | 'dark'
+export type AppTheme = "light" | "dark";
 
-const PRIMARY_COLOR = '#2F2B25'
-const PRIMARY_COLOR_DARK = '#C9C1B4'
+const PRIMARY_COLOR = "#2F2B25";
+const PRIMARY_COLOR_DARK = "#C9C1B4";
 
 const lightTheme: ThemeConfig = {
   algorithm: theme.defaultAlgorithm,
@@ -36,18 +36,27 @@ const lightTheme: ThemeConfig = {
       bodyBg: lightGray[50],
       siderBg: lightGray[0],
     },
-
     Menu: {
-      itemBg: 'transparent',
+      itemBg: "transparent",
       itemColor: lightGray[600],
+
+      // Hover: chỉ tăng 1 cấp nền
+      itemHoverBg: lightGray[100],
+      itemHoverColor: lightGray[700],
+
+      // Active: sâu hơn hover 1 mức
+      itemActiveBg: lightGray[200],
+
+      // Selected: giống hover nhưng text đậm hơn
       itemSelectedBg: lightGray[100],
       itemSelectedColor: lightGray[900],
+
       activeBarBorderWidth: 0,
     },
 
     Card: {
       colorBgContainer: lightGray[0],
-      boxShadowTertiary: '0 2px 8px rgba(0,0,0,0.03)',
+      boxShadowTertiary: "0 2px 8px rgba(0,0,0,0.03)",
     },
 
     Table: {
@@ -59,9 +68,19 @@ const lightTheme: ThemeConfig = {
     Button: {
       controlHeight: 34,
       borderRadius: 4,
+
+      defaultBg: lightGray[0],
+      defaultBorderColor: lightGray[200],
+      defaultColor: lightGray[700],
+
+      defaultHoverBg: lightGray[100],
+      defaultHoverBorderColor: lightGray[300],
+      defaultHoverColor: lightGray[900],
+
+      defaultActiveBg: lightGray[200],
     },
   },
-}
+};
 
 const darkTheme: ThemeConfig = {
   algorithm: theme.darkAlgorithm,
@@ -94,16 +113,26 @@ const darkTheme: ThemeConfig = {
     },
 
     Menu: {
-      itemBg: 'transparent',
+      itemBg: "transparent",
       itemColor: darkGray[600],
-      itemSelectedBg: darkGray[200],
+
+      // Hover: sáng hơn container 1 cấp
+      itemHoverBg: darkGray[300],
+      itemHoverColor: darkGray[800],
+
+      // Active: sâu hơn hover
+      itemActiveBg: darkGray[300],
+
+      // Selected: giữ nền 200, chỉ tăng text
+      itemSelectedBg: darkGray[300],
       itemSelectedColor: darkGray[900],
+
       activeBarBorderWidth: 0,
     },
 
     Card: {
       colorBgContainer: darkGray[100],
-      boxShadowTertiary: '0 2px 10px rgba(0,0,0,0.25)',
+      boxShadowTertiary: "0 2px 10px rgba(0,0,0,0.25)",
     },
 
     Table: {
@@ -116,9 +145,19 @@ const darkTheme: ThemeConfig = {
     Button: {
       controlHeight: 34,
       borderRadius: 4,
+
+      defaultBg: darkGray[100],
+      defaultBorderColor: darkGray[200],
+      defaultColor: darkGray[800],
+
+      defaultHoverBg: darkGray[200],
+      defaultHoverBorderColor: darkGray[300],
+      defaultHoverColor: darkGray[900],
+
+      defaultActiveBg: darkGray[300],
     },
   },
-}
+};
 
 export const getAntdTheme = (mode: AppTheme): ThemeConfig =>
-  mode === 'dark' ? darkTheme : lightTheme
+  mode === "dark" ? darkTheme : lightTheme;
