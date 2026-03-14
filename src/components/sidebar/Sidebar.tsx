@@ -1,7 +1,9 @@
+import { useAuthStore } from '@/store/auth.store'
 import { darkGray, lightGray } from '@/theme/token/theme.tokens'
 import { useTheme } from '@/theme/useTheme'
 import { Menu, theme, Typography, type MenuProps } from 'antd'
 import Sider from 'antd/es/layout/Sider'
+import type { ItemType, SubMenuType } from 'antd/es/menu/interface'
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,20 +13,18 @@ import {
   History,
   Kanban,
   LayoutDashboard,
-  Settings,
   ShieldAlert,
   Users,
 } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 type MenuItem = Required<MenuProps>['items'][number]
+type Role = 'super_admin' | 'admin' | 'manager' | 'user'
 
 interface SideBarProps {
   collapsed: boolean
   setCollapsed: (v: boolean) => void
 }
-
-type Role = 'super_admin' | 'admin' | 'manager' | 'user'
-const currentRole: Role = 'admin'
 
 const { Title } = Typography
 
@@ -41,56 +41,74 @@ function getItem(
   return { key, icon: ico, children, label } as MenuItem
 }
 
-// Menu theo role
 const menuByRole: Record<Role, MenuItem[]> = {
   super_admin: [
     getItem('Dashboard', '/dashboard', icon(<LayoutDashboard size={16} />)),
     getItem('Projects', '/projects', icon(<FolderKanban size={16} />)),
     getItem('Tasks', '/tasks', icon(<ClipboardList size={16} />), [
-      getItem('Board (Kanban)', '/tasks/board', icon(<Kanban size={14} />)),
-      getItem('Danh sách', '/tasks/list', icon(<FileText size={14} />)),
+      getItem('Board', '/tasks/board', icon(<Kanban size={14} />)),
+      getItem('List', '/tasks/list', icon(<FileText size={14} />)),
     ]),
     getItem('Users', '/users', icon(<Users size={16} />)),
     getItem('Reports', '/reports', icon(<ShieldAlert size={16} />)),
     getItem('Audit Log', '/audit-log', icon(<History size={16} />)),
-    getItem('Cài đặt', '/settings', icon(<Settings size={16} />)),
   ],
+
   admin: [
     getItem('Dashboard', '/dashboard', icon(<LayoutDashboard size={16} />)),
     getItem('Projects', '/projects', icon(<FolderKanban size={16} />)),
     getItem('Tasks', '/tasks', icon(<ClipboardList size={16} />), [
-      getItem('Board (Kanban)', '/tasks/board', icon(<Kanban size={14} />)),
+      getItem('Board', '/tasks/board', icon(<Kanban size={14} />)),
       getItem('List', '/tasks/list', icon(<FileText size={14} />)),
     ]),
-    getItem('Users Management', '/users', icon(<Users size={16} />)),
+    getItem('Users', '/users', icon(<Users size={16} />)),
     getItem('Reports', '/reports', icon(<ShieldAlert size={16} />)),
     getItem('Audit Log', '/audit-log', icon(<History size={16} />)),
   ],
+
   manager: [
     getItem('Dashboard', '/dashboard', icon(<LayoutDashboard size={16} />)),
-    getItem('Tasks của tôi', '/tasks/my', icon(<ClipboardList size={16} />)),
-    getItem('Giao Task', '/tasks/assign', icon(<Kanban size={16} />)),
+    getItem('My Tasks', '/tasks/my', icon(<ClipboardList size={16} />)),
+    getItem('Assign Task', '/tasks/assign', icon(<Kanban size={16} />)),
     getItem('Team', '/team', icon(<Users size={16} />)),
-    getItem('Báo cáo lên Admin', '/reports', icon(<ShieldAlert size={16} />)),
+    getItem('Reports', '/reports', icon(<ShieldAlert size={16} />)),
   ],
+
   user: [
     getItem('Dashboard', '/dashboard', icon(<LayoutDashboard size={16} />)),
-    getItem('Task của tôi', '/tasks/my', icon(<ClipboardList size={16} />)),
-    getItem('Báo cáo Task', '/reports', icon(<ShieldAlert size={16} />)),
+    getItem('My Tasks', '/tasks', icon(<ClipboardList size={16} />)),
+    getItem('Reports', '/reports', icon(<ShieldAlert size={16} />)),
   ],
 }
 
 export default function SideBar({ collapsed, setCollapsed }: SideBarProps) {
   const { mode } = useTheme()
   const { token } = theme.useToken()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const role = (useAuthStore(s => s.user?.role) as Role) ?? 'user'
 
   const isDark = mode === 'dark'
   const bgColor = isDark ? darkGray[100] : lightGray[0]
   const borderColor = token.colorBorder
   const iconColor = token.colorTextSecondary
 
-  const items = menuByRole[currentRole]
+  const items = menuByRole[role]
 
+  const selectedKeys = [location.pathname]
+
+  const openKeys = (items as ItemType[])
+    .filter(
+      (item): item is SubMenuType =>
+        item !== null &&
+        'children' in item &&
+        Array.isArray((item as SubMenuType).children) &&
+        (item as SubMenuType).children!.some(
+          c => c !== null && 'key' in c && c.key === location.pathname,
+        ),
+    )
+    .map(item => item.key as string)
   return (
     <div className="relative group" style={{ height: '100vh' }}>
       <Sider
@@ -103,13 +121,10 @@ export default function SideBar({ collapsed, setCollapsed }: SideBarProps) {
         style={{
           borderRight: `1px solid ${borderColor}`,
           height: '100vh',
-          position: 'relative',
         }}>
         {/* Logo */}
         <div
-          className={`h-16 flex items-center ${
-            collapsed ? 'justify-center px-4' : 'px-6'
-          }`}>
+          className={`h-16 flex items-center ${collapsed ? 'justify-center px-4' : 'px-6'}`}>
           <div className="flex items-center gap-3 overflow-hidden">
             <div
               style={{
@@ -131,9 +146,11 @@ export default function SideBar({ collapsed, setCollapsed }: SideBarProps) {
         </div>
 
         <Menu
-          defaultSelectedKeys={['/dashboard']}
           mode="inline"
           items={items}
+          selectedKeys={selectedKeys}
+          defaultOpenKeys={openKeys}
+          onClick={({ key }) => navigate(key)}
           style={{ borderRightWidth: 0 }}
         />
       </Sider>

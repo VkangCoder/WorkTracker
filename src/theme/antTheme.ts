@@ -1,11 +1,11 @@
-import type { ThemeConfig } from "antd";
-import { theme } from "antd";
-import { darkGray, lightGray } from "@/theme/token/theme.tokens";
+import type { ThemeConfig } from 'antd'
+import { theme } from 'antd'
+import { darkGray, lightGray } from '@/theme/token/theme.tokens'
 
-export type AppTheme = "light" | "dark";
+export type AppTheme = 'light' | 'dark'
 
-const PRIMARY_COLOR = "#2F2B25";
-const PRIMARY_COLOR_DARK = "#C9C1B4";
+const PRIMARY_COLOR = '#2F2B25'
+const PRIMARY_COLOR_DARK = '#C9C1B4'
 
 const lightTheme: ThemeConfig = {
   algorithm: theme.defaultAlgorithm,
@@ -37,7 +37,7 @@ const lightTheme: ThemeConfig = {
       siderBg: lightGray[0],
     },
     Menu: {
-      itemBg: "transparent",
+      itemBg: 'transparent',
       itemColor: lightGray[600],
 
       // Hover: chỉ tăng 1 cấp nền
@@ -56,7 +56,7 @@ const lightTheme: ThemeConfig = {
 
     Card: {
       colorBgContainer: lightGray[0],
-      boxShadowTertiary: "0 2px 8px rgba(0,0,0,0.03)",
+      boxShadowTertiary: '0 2px 8px rgba(0,0,0,0.03)',
     },
 
     Table: {
@@ -80,7 +80,7 @@ const lightTheme: ThemeConfig = {
       defaultActiveBg: lightGray[200],
     },
   },
-};
+}
 
 const darkTheme: ThemeConfig = {
   algorithm: theme.darkAlgorithm,
@@ -113,7 +113,7 @@ const darkTheme: ThemeConfig = {
     },
 
     Menu: {
-      itemBg: "transparent",
+      itemBg: 'transparent',
       itemColor: darkGray[600],
 
       // Hover: sáng hơn container 1 cấp
@@ -132,7 +132,7 @@ const darkTheme: ThemeConfig = {
 
     Card: {
       colorBgContainer: darkGray[100],
-      boxShadowTertiary: "0 2px 10px rgba(0,0,0,0.25)",
+      boxShadowTertiary: '0 2px 10px rgba(0,0,0,0.25)',
     },
 
     Table: {
@@ -157,7 +157,7 @@ const darkTheme: ThemeConfig = {
       defaultActiveBg: darkGray[300],
     },
   },
-};
+}
 
 export const getAntdTheme = (mode: AppTheme): ThemeConfig =>
-  mode === "dark" ? darkTheme : lightTheme;
+  mode === 'dark' ? darkTheme : lightTheme

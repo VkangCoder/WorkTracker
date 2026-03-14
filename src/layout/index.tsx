@@ -1,8 +1,8 @@
 import { Outlet } from 'react-router-dom'
-import Sidebar from '@/components/Sidebar'
 import Header from '@/components/Header'
 import { Layout } from 'antd'
 import { useState } from 'react'
+import Sidebar from '@/components/sidebar/Sidebar'
 const { Content, Footer } = Layout
 const MainLayout = () => {
   const [collapsed, setCollapsed] = useState(false)

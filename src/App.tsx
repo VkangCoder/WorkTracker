@@ -1,9 +1,6 @@
-import MainLayout from './Layout/MainLayout'
+import { RouterProvider } from 'react-router-dom'
+import { router } from './router/route'
 
 export default function App() {
-  return (
-    <div>
-      <MainLayout />
-    </div>
-  )
+  return <RouterProvider router={router} />
 }

@@ -1,16 +1,14 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { useAuthStore } from '@/store/auth.store'
 import type { Permission } from '@/constants/permissions'
 
 interface Props {
-  children: React.ReactNode
   roles?: string[]
   permission?: Permission
   fallback?: string
 }
 
 export default function ProtectedRoute({
-  children,
   roles,
   permission,
   fallback = '/403',
@@ -24,5 +22,5 @@ export default function ProtectedRoute({
   if (permission && !hasPermission(permission))
     return <Navigate to={fallback} replace />
 
-  return <>{children}</>
+  return <Outlet />
 }
